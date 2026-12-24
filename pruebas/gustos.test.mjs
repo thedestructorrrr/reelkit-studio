@@ -180,8 +180,12 @@ test('los dos renderizadores leen escala y visibles: CSS de la composición y AS
 });
 
 // ---------- en el navegador: a escala mínima y máxima, arriba y abajo del todo, nada se sale del encuadre ----------
+
+const __t = (et, t0) => console.log(`# [diag gustos] ${new Date().toISOString().slice(11, 19)} ${et} ${Date.now() - t0} ms`);
 let navegador = null;
+const __l = Date.now();
 try { navegador = await (await import('../motor/lib/render.mjs')).abrirNavegador(); } catch { navegador = null; }
+__t('launch ' + (navegador?.__rk?.ruta || 'none') + ' ' + (await navegador?.version()), __l);
 
 test('en el navegador: subtítulos a ×0,6, ×1,18 y ×1,6, a cualquier altura, dentro del encuadre (6 estilos)', { skip: !navegador && 'no hay Chrome', timeout: 300000 }, async (t) => {
   t.after(() => navegador?.close().catch(() => {}));
@@ -195,11 +199,12 @@ test('en el navegador: subtítulos a ×0,6, ×1,18 y ×1,6, a cualquier altura, 
     p.tramos = [{ desde: 0, hasta: p.duracion }];
     const dir = mkdtempSync(join(tmpdir(), 'rk-gustos-nav-'));
     try {
-      const { html } = await componer({ plan: p, palabras: [...ps, { texto: 'imprescindiblemente', inicio: ps.at(-1).fin + 0.05, fin: ps.at(-1).fin + 0.45 }], dirComp: dir });
-      const page = await navegador.newPage();
+      let __a = Date.now(); const { html } = await componer({ plan: p, palabras: [...ps, { texto: 'imprescindiblemente', inicio: ps.at(-1).fin + 0.05, fin: ps.at(-1).fin + 0.45 }], dirComp: dir }); __t('componer', __a);
+      __a = Date.now(); const page = await navegador.newPage(); __t('newPage', __a);
       await page.setViewport({ width: 1080, height: 1920, deviceScaleFactor: 1 });
-      await page.goto(urlArchivo(html), { waitUntil: 'load' });
-      await page.evaluate(() => window.__rk.listo());
+      __a = Date.now(); await page.goto(urlArchivo(html), { waitUntil: 'load' }); __t('goto', __a);
+      __a = Date.now(); await page.evaluate(() => window.__rk.listo()); __t('listo', __a);
+      __a = Date.now();
       const mal = await page.evaluate((N) => {
         const out = [];
         const visto = (el) => { for (let e = el; e && e.id !== 'root'; e = e.parentElement) if (getComputedStyle(e).visibility === 'hidden') return false; return true; };
@@ -213,7 +218,8 @@ test('en el navegador: subtítulos a ×0,6, ×1,18 y ×1,6, a cualquier altura, 
         }
         return out.slice(0, 3);
       }, Math.round(p.duracion * 30));
-      await page.close();
+      __t('evaluate', __a);
+      __a = Date.now(); await page.close(); __t('close', __a);
       fallos.push(...mal.map((m) => `${id} ×${escala} y=${posicionY}: ${m}`));
     } finally { rmSync(dir, { recursive: true, force: true }); }
   }

@@ -105,8 +105,12 @@ test('pop viral: la palabra que salta usa la escala que cabe (data-pop), no un 1
 });
 
 // ---------- en el navegador: fotograma a fotograma a 30 fps ----------
+
+const __t = (et, t0) => console.log(`# [diag subs] ${new Date().toISOString().slice(11, 19)} ${et} ${Date.now() - t0} ms`);
 let navegador = null;
+const __l = Date.now();
 try { navegador = await (await import('../motor/lib/render.mjs')).abrirNavegador(); } catch { navegador = null; }
+__t('launch ' + (navegador?.__rk?.ruta || 'none') + ' ' + (await navegador?.version()), __l);
 after(() => navegador?.close().catch(() => {})); // también si un filtro (--test-name-pattern) salta la última prueba
 
 // ancho de la tinta (lo que no es negro) de una imagen 1080x1920, sin el borde de 4 px
@@ -162,11 +166,12 @@ test('en el navegador, a 30 fps: un solo grupo a la vez, sin palabras pisadas ni
     const p = plan(id, eventos);
     const dir = mkdtempSync(join(tmpdir(), 'rk-subs-nav-'));
     try {
-      const { html } = await componer({ plan: p, palabras: ps, dirComp: dir });
-      const page = await navegador.newPage();
+      let __a = Date.now(); const { html } = await componer({ plan: p, palabras: ps, dirComp: dir }); __t('componer', __a);
+      __a = Date.now(); const page = await navegador.newPage(); __t('newPage', __a);
       await page.setViewport({ width: 1080, height: 1920, deviceScaleFactor: 1 });
-      await page.goto(urlArchivo(html), { waitUntil: 'load' });
-      await page.evaluate(() => window.__rk.listo());
+      __a = Date.now(); await page.goto(urlArchivo(html), { waitUntil: 'load' }); __t('goto', __a);
+      __a = Date.now(); await page.evaluate(() => window.__rk.listo()); __t('listo', __a);
+      __a = Date.now();
       const N = Math.round(p.duracion * 30);
       const fallos = await page.evaluate((N) => {
         const W = 1080, mal = [];
@@ -218,7 +223,8 @@ test('en el navegador, a 30 fps: un solo grupo a la vez, sin palabras pisadas ni
         }
         return mal;
       }, N);
-      await page.close();
+      __t('evaluate', __a);
+      __a = Date.now(); await page.close(); __t('close', __a);
       todos.push(...fallos.map((f) => `${id} ${f}`));
     } finally { rmSync(dir, { recursive: true, force: true }); }
   }
