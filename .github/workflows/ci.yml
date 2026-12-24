@@ -27,19 +27,8 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: npm ci --no-audit --no-fund
-      - name: DIAG sampler
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          Start-Process pwsh -ArgumentList '-NoProfile','-File','.github/diag/sampler.ps1' -WindowStyle Hidden
-          Get-CimInstance Win32_ComputerSystem | Select-Object NumberOfLogicalProcessors, TotalPhysicalMemory
-          Get-PSDrive C, D | Format-Table
       - name: Tests
         run: node --test
-      - name: DIAG dump
-        if: always() && runner.os == 'Windows'
-        shell: pwsh
-        run: Get-Content (Join-Path $env:RUNNER_TEMP 'sampler.log')
       - name: Nothing private before publishing
         run: node scripts/revisar-publicacion.mjs
       - name: Gallery is up to date
