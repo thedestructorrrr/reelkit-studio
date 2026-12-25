@@ -104,6 +104,12 @@ ReelKit Studio funciona con Claude Code gracias a un plugin que usa **tu propia 
 
 Y le pides: *"Edita ~/Vídeos/toma3.mp4 en estilo viral y pon un zoom en el 0:08."* El panel enseña cada cambio en cuanto se hace. Más detalles en [`plugin/README.md`](plugin/README.md).
 
+### Servidor MCP en Glama
+
+[![ReelKit Studio MCP server](https://glama.ai/mcp/servers/thedestructorrrr/reelkit-studio/badge)](https://glama.ai/mcp/servers/thedestructorrrr/reelkit-studio)
+
+El servidor MCP también está en [Glama](https://glama.ai/mcp/servers/thedestructorrrr/reelkit-studio). Allí puedes ver sus herramientas, su puntuación de calidad y probarlo en línea con el [MCP Inspector](https://glama.ai/mcp/inspector) antes de instalar nada.
+
 ## Desde la terminal
 
 ```sh
