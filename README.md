@@ -106,6 +106,8 @@ Then just ask: *"Edit ~/Videos/take3.mp4 in the viral style and put a zoom at 0:
 
 ### MCP server on Glama
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-thedestructorrrr-reelkit-studio-e54b9e0f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-thedestructorrrr-reelkit-studio-e54b9e0f)
+
 [![ReelKit Studio MCP server](https://glama.ai/mcp/servers/thedestructorrrr/reelkit-studio/badge)](https://glama.ai/mcp/servers/thedestructorrrr/reelkit-studio)
 
 The MCP server is also listed on [Glama](https://glama.ai/mcp/servers/thedestructorrrr/reelkit-studio). There you can browse its tools, check its quality score and try it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing anything.
