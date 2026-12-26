@@ -146,6 +146,7 @@ Thank you to everyone who has made ReelKit Studio better.
 |---|---|---|
 | <img src="https://github.com/anushkasingh-commits.png?size=80" width="40" height="40" alt=""> | [anushkasingh-commits](https://github.com/anushkasingh-commits) | Check translation keys across all i18n language files ([#19](https://github.com/thedestructorrrr/reelkit-studio/pull/19)) |
 | <img src="https://github.com/rahulgxc-bot.png?size=80" width="40" height="40" alt=""> | [rahulgxc-bot](https://github.com/rahulgxc-bot) | Translate the panel to Hindi (hi) ([#46](https://github.com/thedestructorrrr/reelkit-studio/pull/46)) |
+| <img src="https://github.com/reyzzprjkt.png?size=80" width="40" height="40" alt=""> | [reyzzprjkt](https://github.com/reyzzprjkt) | I18n: add Indonesian (id) panel translation ([#48](https://github.com/thedestructorrrr/reelkit-studio/pull/48)) |
 <!-- colaboradores:fin -->
 
 This list is generated from merged pull requests with `npm run colaboradores`.
