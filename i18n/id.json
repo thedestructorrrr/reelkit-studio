@@ -250,9 +250,9 @@
     "deshecha": "Diurungkan",
     "ejemplos": [
       "zoom di detik 3",
-      "potong dari 10 sampai 12",
-      "kecilkan musiknya sedikit",
-      "hapus efek terakhir"
+      "cut from 10 to 12",
+      "turn the music down a bit",
+      "remove the last effect"
     ],
     "enviar": "Kirim",
     "error": "Nggak bisa diterapkan: {mensaje}",
@@ -438,8 +438,8 @@
   "ordenes": {
     "aquiSinTiempo": "Di detik berapa? Kasih waktunya, misalnya “di detik 12”.",
     "cortarHastaDonde": "Potong sampai detik berapa?",
-    "cortarRango": "Bagian mana yang harus kupotong? Kasih awal dan akhirnya, misalnya “dari {t} sampai …”.",
-    "cortarRangoSinT": "Bagian mana yang harus kupotong? Kasih awal dan akhirnya, misalnya “dari 30 sampai 35”.",
+    "cortarRango": "Bagian mana yang harus kupotong? Kasih awal dan akhirnya, misalnya “from {t} to …”.",
+    "cortarRangoSinT": "Bagian mana yang harus kupotong? Kasih awal dan akhirnya, misalnya “from 30 to 35”.",
     "cuando": "{que} harus kutambahkan di detik berapa?",
     "finalSinDuracion": "Berakhir tepat di detik berapa?",
     "fuera": "Videonya {dur} detik. Harus kutaruh di detik berapa?",
